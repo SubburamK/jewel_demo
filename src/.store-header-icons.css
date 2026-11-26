@@ -1,0 +1,76 @@
+/* Consistent storefront profile, wishlist, and bag controls */
+app-storefront-chrome { display: block; min-height: 100vh; }
+app-storefront-chrome > .commerce-page { min-height: calc(100vh - 242px); }
+app-storefront-chrome > .commerce-page.checkout-page { min-height: calc(100vh - 242px); }
+.site-header .header-actions > form.search { margin: 0; flex: 0 1 245px; }
+.site-header .header-actions > form.search input { min-width: 0; }
+@media (max-width: 760px) {
+  app-storefront-chrome > .commerce-page,
+  app-storefront-chrome > .commerce-page.checkout-page { min-height: auto; }
+  .site-header .header-actions > form.search { flex: 0 0 35px; }
+  .site-header .header-actions > form.search input { width: 0; opacity: 0; padding: 0; }
+  .site-header .header-actions > form.search:focus-within { position: absolute; left: 10px; right: 10px; width: auto; flex-basis: auto; background: #fbfaf7; padding: 0 12px; z-index: 15; }
+  .site-header .header-actions > form.search:focus-within input { width: 100%; opacity: 1; padding: initial; }
+}
+.site-header .header-actions { gap: clamp(10px, 1.5vw, 20px); }
+.site-header .header-actions > .icon-link {
+  position: relative;
+  display: inline-flex;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 50%;
+  background: transparent;
+  color: #425449;
+  line-height: 1;
+  transition: color .16s ease, background-color .16s ease, border-color .16s ease;
+}
+.site-header .header-actions > .icon-link:hover {
+  border-color: #e8e5dc;
+  background: #f5f4ef;
+  color: #315f47;
+}
+.site-header .header-actions > .icon-link:focus-visible {
+  outline: 2px solid #8caa8e;
+  outline-offset: 2px;
+}
+.site-header .header-actions > .icon-link ng-icon {
+  display: inline-flex;
+  width: 20px;
+  height: 20px;
+  align-items: center;
+  justify-content: center;
+}
+.site-header .header-actions > .icon-link ng-icon svg {
+  display: block;
+  width: 19px;
+  height: 19px;
+  stroke-width: 1.65;
+}
+.site-header .header-actions > .icon-link sup {
+  position: absolute;
+  top: -1px;
+  right: -2px;
+  display: grid;
+  min-width: 17px;
+  height: 17px;
+  place-items: center;
+  padding: 0 4px;
+  border: 1px solid #fffefa;
+  border-radius: 999px;
+  background: #a8864e;
+  color: white;
+  font: 9px/1 Cambria, Georgia, serif;
+  font-variant-numeric: tabular-nums;
+}
+.site-header .header-actions > button.icon-link { appearance: none; }
+@media (max-width: 760px) {
+  .site-header .header-actions { gap: 6px; }
+  .site-header .header-actions > .icon-link { flex-basis: 34px; width: 34px; height: 36px; }
+  .site-header .header-actions > .icon-link ng-icon,
+  .site-header .header-actions > .icon-link ng-icon svg { width: 18px; height: 18px; }
+}

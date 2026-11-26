@@ -1,0 +1,271 @@
+/* Compact split-screen admin sign-in; fixed to the viewport with no page scrolling or shadows. */
+html:has(body .login-screen),
+html:has(body .login-screen) body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  scrollbar-gutter: auto;
+}
+
+html body .login-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: block;
+  width: 100%;
+  height: 100vh;
+  height: 100dvh;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0;
+  background: #f8f7f2;
+}
+
+html body .login-layout {
+  display: grid;
+  grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+
+html body .login-story {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  padding: clamp(28px, 4vw, 60px);
+  color: #fffefa;
+  background: linear-gradient(145deg, rgb(25 52 40 / 94%), rgb(34 68 51 / 83%) 57%, rgb(27 48 38 / 87%)), url('https://images.unsplash.com/photo-1617038220319-276d3cfab638?auto=format&fit=crop&w=1400&q=85') center / cover;
+}
+
+html body .login-story::after {
+  position: absolute;
+  right: -120px;
+  bottom: -180px;
+  width: 420px;
+  height: 420px;
+  border: 1px solid rgb(229 211 168 / 22%);
+  border-radius: 50%;
+  content: '';
+  pointer-events: none;
+}
+
+html body .login-story .back-store {
+  position: relative;
+  z-index: 1;
+  top: auto;
+  left: auto;
+  align-self: flex-start;
+  margin: -8px 0 0 -12px;
+  padding: 10px 12px;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  color: #f4f1e8;
+  font-size: 13px;
+}
+
+html body .login-story .back-store:hover {
+  border-color: rgb(255 255 255 / 22%);
+  background: rgb(255 255 255 / 7%);
+}
+
+html body .login-story .login-brand {
+  position: absolute;
+  top: clamp(80px, 12vh, 120px);
+  left: clamp(28px, 4vw, 60px);
+  justify-content: flex-start;
+  margin: 0;
+  color: #fffefa;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+html body .login-story .login-brand .mark { color: #d3b878; }
+html body .login-story .login-brand small { color: #c6d0c4; }
+html body .login-story-copy {
+  position: relative;
+  z-index: 1;
+  max-width: 510px;
+  margin: auto 0;
+  padding-top: 50px;
+}
+html body .login-story-copy .eyebrow { color: #dfc68f; }
+html body .login-story-copy h1 {
+  margin: 18px 0 18px;
+  color: #fffefa;
+  font: 500 clamp(38px, 4vw, 58px)/1.12 Cambria, Georgia, serif;
+  letter-spacing: -1.1px;
+}
+html body .login-story-copy h1 em { color: #e0c98f; font-style: normal; }
+html body .login-story-copy p {
+  max-width: 340px;
+  margin: 0;
+  color: #e0e6dc;
+  font-size: 15px;
+  line-height: 1.75;
+}
+html body .login-story-meta {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  color: #dce4d9;
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+html body .login-story-meta span:first-child { color: #e2ca90; }
+
+html body .login-panel {
+  display: grid;
+  min-width: 0;
+  min-height: 0;
+  place-items: center;
+  overflow: hidden;
+  padding: clamp(24px, 5vw, 72px);
+  background: #f8f7f2;
+}
+html body .login-card {
+  width: min(410px, 100%);
+  margin: auto;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none !important;
+}
+html body .login-card>.eyebrow { color: #8e7040; font-size: 10px; letter-spacing: 1.7px; }
+html body .login-card h2 {
+  margin: 10px 0 3px;
+  color: #26352e;
+  font: 500 clamp(34px, 3vw, 42px)/1.15 Cambria, Georgia, serif;
+  letter-spacing: -.8px;
+}
+html body .login-sub { margin: 0 0 25px; color: #718078; font-size: 14px; }
+html body .login-card form { display: grid; gap: 14px; }
+html body .login-card label {
+  display: grid;
+  gap: 6px;
+  color: #43554a;
+  font-size: 12px;
+  font-weight: 600;
+}
+html body .login-card input,
+html body .login-card select {
+  width: 100%;
+  min-height: 46px;
+  padding: 10px 13px;
+  border: 1px solid #d8ddd4;
+  border-radius: 6px;
+  outline: none;
+  background: #fffefa;
+  color: #26352e;
+  font-size: 14px;
+  box-shadow: none;
+}
+html body .login-card input:hover,
+html body .login-card select:hover { border-color: #91a593; }
+html body .login-card input:focus,
+html body .login-card select:focus {
+  border-color: #4d795b;
+  outline: 3px solid rgb(63 114 87 / 14%);
+  outline-offset: 1px;
+}
+html body .login-card form .gold-button {
+  display: flex;
+  min-height: 48px;
+  justify-content: space-between;
+  margin-top: 3px;
+  padding-inline: 17px;
+  border: 0;
+  border-radius: 6px;
+  background: #315c47;
+  color: #fffefa;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: .7px;
+}
+html body .login-card form .gold-button:hover { background: #244b39; }
+html body .credentials {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 9px 14px;
+  margin-top: 18px;
+  padding: 13px 15px;
+  border: 1px solid #e0e5db;
+  border-radius: 6px;
+  background: #eef1e9;
+  color: #637267;
+  font-size: 11px;
+  box-shadow: none;
+}
+html body .credentials>b { grid-column: 1 / -1; color: #526c58; font-size: 9px; letter-spacing: 1.4px; }
+html body .credentials strong { margin-left: 4px; color: #26352e; font-size: 12px; }
+html body .security-note { margin: 11px 0 0; color: #78847b; font-size: 10px; line-height: 1.55; }
+html body .login-error { margin: 0; border: 1px solid #edd3cd; border-radius: 5px; background: #fbefec; color: #914b43; font-size: 12px; }
+html body .login-foot { display: none; }
+
+@media (max-width: 760px) {
+  html body .login-layout { grid-template-columns: minmax(0, 1fr); grid-template-rows: 94px minmax(0, 1fr); }
+  html body .login-story {
+    display: flex;
+    min-height: 0;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px clamp(18px, 5vw, 32px);
+    background: #203b32;
+  }
+  html body .login-story::after { display: none; }
+  html body .login-story .back-store { margin: 0; padding: 8px 0; font-size: 12px; }
+  html body .login-story .login-brand { position: static; gap: 8px; font-size: 12px; }
+  html body .login-story .login-brand .mark { font-size: 25px; }
+  html body .login-story .login-brand small { font-size: 7px; }
+  html body .login-story-copy, html body .login-story-meta { display: none; }
+  html body .login-panel { overflow: auto; padding: 22px clamp(18px, 6vw, 34px); }
+  html body .login-card { width: min(420px, 100%); }
+  html body .login-card h2 { font-size: 34px; }
+}
+
+@media (max-width: 430px) {
+  html body .login-layout { grid-template-rows: 78px minmax(0, 1fr); }
+  html body .login-story { padding-inline: 14px; }
+  html body .login-story .back-store { font-size: 11px; }
+  html body .login-story .login-brand { font-size: 10px; }
+  html body .login-story .login-brand .mark { font-size: 22px; }
+  html body .login-story .login-brand small { font-size: 6px; }
+  html body .login-panel { padding: 18px 20px; }
+  html body .login-card h2 { font-size: 31px; }
+  html body .login-sub { margin-bottom: 18px; }
+  html body .login-card form { gap: 11px; }
+  html body .login-card input, html body .login-card select { min-height: 43px; }
+  html body .credentials { margin-top: 14px; padding: 11px 12px; font-size: 10px; }
+  html body .security-note { font-size: 9px; }
+}
+
+@media (max-height: 700px) and (min-width: 761px) {
+  html body .login-panel { padding-block: 16px; }
+  html body .login-sub { margin-bottom: 15px; }
+  html body .login-card form { gap: 10px; }
+  html body .login-card input, html body .login-card select { min-height: 40px; }
+  html body .credentials { margin-top: 12px; padding-block: 9px; }
+  html body .login-story .login-brand { top: 70px; }
+
+@media (max-height: 680px) and (max-width: 760px) {
+  html body .login-layout { grid-template-rows: 64px minmax(0, 1fr); }
+  html body .login-panel { padding-block: 10px; }
+  html body .login-card h2 { margin-top: 5px; font-size: 29px; }
+  html body .login-sub { margin-bottom: 10px; }
+  html body .login-card form { gap: 8px; }
+  html body .login-card label { gap: 4px; font-size: 11px; }
+  html body .login-card input, html body .login-card select { min-height: 38px; padding-block: 7px; }
+  html body .login-card form .gold-button { min-height: 41px; }
+  html body .credentials { gap: 6px 10px; margin-top: 9px; padding-block: 8px; }
+  html body .security-note { margin-top: 7px; }
+}
+}
