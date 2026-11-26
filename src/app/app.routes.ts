@@ -20,5 +20,6 @@ export const routes: Routes = [
   { path: 'account', loadComponent: () => import('./features/storefront/account.component').then(m => m.AccountComponent), title: 'Your Account — Jewel House' },
   { path: 'admin/login', loadComponent: () => import('./features/authentication/admin-login.component').then(m => m.AdminLoginComponent), title: 'Admin Login — Jewel House' },
   { path: 'admin', canActivate: [() => inject(DemoStoreService).state().authenticated || inject(Router).createUrlTree(['/admin/login'])], loadComponent: () => import('./features/admin/admin.component').then(m => m.AdminComponent), title: 'Jewellery ERP — Jewel House' },
+  { path: 'admin/:section', canActivate: [() => inject(DemoStoreService).state().authenticated || inject(Router).createUrlTree(['/admin/login']), route => ['products','collections','inventory','orders','customer','sales','pos','purchases','suppliers','employees','attendance','payroll','expenses','accounts','returns','hallmarking','coupons','rates','reports','custom','settings'].includes(route.paramMap.get('section') ?? '') || inject(Router).createUrlTree(['/admin'])], loadComponent: () => import('./features/admin/admin.component').then(m => m.AdminComponent), title: 'Jewellery ERP — Jewel House' },
   { path: '**', redirectTo: '' },
 ];
